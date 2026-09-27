@@ -34,4 +34,9 @@ const getPoolConfig = () => {
 };
 
 export const pool = new Pool(getPoolConfig());
+
+pool.on("error", (err) => {
+  console.error("[DB Pool Error]", err.message);
+});
+
 export const db = drizzle(pool, { schema });

@@ -8,6 +8,10 @@ import { setupWebSocket } from "./websocket";
 const app = express();
 const httpServer = createServer(app);
 
+process.on("unhandledRejection", (reason: any) => {
+  console.error("[Unhandled Rejection]", reason?.message || reason);
+});
+
 // Initialize WebSocket server on the same HTTP server
 setupWebSocket(httpServer);
 
