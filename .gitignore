@@ -4,3 +4,14 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+
+# Environment & secret files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local debug scripts containing DB credentials
+check-db.cjs
+debug-conn.cjs
