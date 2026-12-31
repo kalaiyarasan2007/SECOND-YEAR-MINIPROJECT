@@ -1,115 +1,166 @@
-# 🎓 Smart Attendance System - SECOND YEAR MINIPROJECT 🚀
+# 🎓 Smart Attendance System
+
+A Full-Stack Student Attendance Management System built using facial recognition and geolocation verification to provide secure, accurate, and efficient classroom attendance tracking.
+
+\<p align="center">   \<a href="[https://second-year-miniproject.onrender.com](https://second-year-miniproject.onrender.com)">     \<img src="[https://img.shields.io/badge/Live%20Demo-Visit%20Project-success?style=for-the-badge](https://img.shields.io/badge/Live%20Demo-Visit%20Project-success?style=for-the-badge)" alt="Live Demo">   \</a>   \<img src="[https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" alt="React">   \<img src="[https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)" alt="Node.js">   \<img src="[https://img.shields.io/badge/PostgreSQL-Database-336791?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-Database-336791?style=for-the-badge\&logo=postgresql\&logoColor=white)" alt="PostgreSQL"> \</p>
+
+## 🌐 Live Demo
+
+**Live Project:** [Student Attendance Management System](https://second-year-miniproject.onrender.com)
+
+**GitHub Repository:** [SECOND-YEAR-MINIPROJECT](https://github.com/kalaiyarasan2007/SECOND-YEAR-MINIPROJECT)
 
 ## 📖 Project Overview
-The **Smart Attendance System** is a modernized approach to classroom attendance tracking. This project utilizes facial recognition technology and geolocation validation to securely and accurately log student attendance. It eliminates proxy attendance and manual errors by ensuring the student is physically present in the designated classroom area and visually verified. 
 
-This repository contains the source code for my **Second-Year Computer Science Engineering (CSE) Mini Project**. It is built with a robust, modern full-stack architecture, focusing on performance, security, and a seamless user experience.
+The **Smart Attendance System** is a modernized approach to classroom attendance management. It uses facial recognition technology and geolocation validation to verify student identity and location while marking attendance.
 
-## ✨ Features
-*   **🧑‍💻 Facial Recognition Login & Verification**: Securely identifies students using real-time face matching (`face-api.js`).
-*   **📍 Geofencing & Location Validation**: Ensures students can only mark attendance when they are within the allowed radius of the institution.
-*   **👥 Role-Based Access Control**: Separate dashboards and functionalities for 'Admins' (Teachers/Management) and 'Students'.
-*   **📅 Automated Timetable & Periods**: Dynamic attendance periods with defined start and end times.
-*   **✅ Real-time Status Tracking**: Instant visual feedback on attendance status (Pending, Approved, Rejected).
-*   **🔔 Automated Notifications**: Email alerts via Nodemailer for attendance updates.
-*   **📱 Responsive & Modern UI**: Built with Radix UI, Framer Motion, and Tailwind CSS for a premium look across all devices.
+The system helps reduce proxy attendance and manual errors by combining face verification with location-based validation.
+
+This project was developed as a Second-Year Computer Science Engineering Mini Project, featuring a full-stack architecture with a React frontend, Node.js backend, and PostgreSQL database.
+
+## ✨ Key Features
+
+- **🧑‍💻 Facial Recognition Verification:** Uses face-api.js for facial detection and matching during attendance verification.
+- **📍 Geolocation Validation:** Checks the student's geographical location against the configured institution location and allowed radius.
+- **👥 Role-Based Access:** Separate dashboards and functionalities for administrators and students.
+- **📅 Attendance Period Management:** Configurable attendance periods with defined start and end times.
+- **✅ Attendance Approval Workflow:** Supports Pending, Approved, and Rejected attendance statuses.
+- **🔔 Email Notifications:** Uses Nodemailer for attendance-related email notifications.
+- **⚡ Real-Time Updates:** WebSocket integration for real-time application updates.
+- **📱 Responsive Interface:** Responsive UI built with React, Tailwind CSS, Radix UI, and Framer Motion.
 
 ## 🛠️ Technology Stack
 
-| Category | Technologies |
-| :--- | :--- |
-| **Frontend** | React 18, Vite, Tailwind CSS, Radix UI, Framer Motion, React Webcam |
-| **Backend** | Node.js, Express.js |
-| **Database** | PostgreSQL, Drizzle ORM |
-| **Languages** | TypeScript, JavaScript, HTML, CSS |
-| **Tools & Libraries** | face-api.js (Facial Recognition), Zod (Validation), Passport.js (Auth), Nodemailer, WebSocket (Realtime) |
+| Category                | Technologies                                          |
+| ----------------------- | ----------------------------------------------------- |
+| Frontend                | React 18, Vite, Tailwind CSS, Radix UI, Framer Motion |
+| Backend                 | Node.js, Express.js                                   |
+| Database                | PostgreSQL                                            |
+| ORM                     | Drizzle ORM                                           |
+| Languages               | TypeScript, JavaScript, HTML, CSS                     |
+| Facial Recognition      | face-api.js                                           |
+| Validation              | Zod                                                   |
+| Authentication          | JWT-based authentication                              |
+| Notifications           | Nodemailer                                            |
+| Real-Time Communication | WebSocket                                             |
+| Deployment              | Render                                                |
+| Version Control         | Git, GitHub                                           |
 
-## 🏗️ System Architecture
+## 🏗️ System Workflow
 
-1.  **User Authentication**: The user (student/admin) logs into the system securely.
-2.  **Geolocation Check**: For students marking attendance, the system first verifies their GPS coordinates against the pre-defined geofenced area.
-3.  **Facial Verification**: If the location is valid, the webcam captures the student's face and matches it with their stored facial encoding.
-4.  **Database Update**: Upon successful verification, the backend records the attendance for the specific period in the PostgreSQL database.
-5.  **Admin Dashboard**: Admins can monitor live attendance, approve/reject requests, and manage system settings (like geofence radius).
+1. **User Authentication:** Admins and students log in using their registered credentials.
+2. **Location Verification:** The system checks the student's geographical coordinates against the configured geofence.
+3. **Facial Verification:** The webcam captures the student's face and verifies it against the stored facial encoding.
+4. **Attendance Recording:** After successful verification, attendance information is stored in PostgreSQL for the respective period.
+5. **Admin Management:** Administrators can manage student information, monitor attendance, and approve or reject attendance requests.
+6. **Status Updates:** Attendance status changes are communicated through the application's real-time update mechanism.
 
 ## 📂 Project Structure
 
 ```text
 SECOND-YEAR-MINIPROJECT/
-├── client/           # Frontend React application code (Pages, Components, Hooks)
-├── server/           # Backend Express.js server, APIs, and business logic
-├── shared/           # Shared types, Zod schemas, and Drizzle database models
-├── migrations/       # Database migration scripts
-├── .env              # Environment variables
-├── package.json      # Project dependencies and scripts
-└── vite.config.ts    # Vite configuration
+│
+├── client/              # React frontend
+│   ├── src/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   └── pages/
+│
+├── server/              # Express backend and API routes
+│
+├── shared/              # Shared schemas and types
+│
+├── migrations/          # Database migration files
+│
+├── .gitignore           # Git ignored files
+├── package.json         # Dependencies and scripts
+├── drizzle.config.ts    # Drizzle ORM configuration
+└── vite.config.ts       # Vite configuration
 ```
 
 ## 🚀 Installation and Setup
 
-Follow these steps to run the project locally on your machine.
+### 1. Clone the repository
 
-**1. Clone the repository**
 ```bash
 git clone https://github.com/kalaiyarasan2007/SECOND-YEAR-MINIPROJECT.git
+
 cd SECOND-YEAR-MINIPROJECT
 ```
 
-**2. Install dependencies**
+### 2. Install dependencies
+
 ```bash
 npm install
 ```
 
-**3. Set up environment variables**
-Create a `.env` file in the root directory and add your PostgreSQL database URL and other necessary secrets.
+### 3. Configure environment variables
+
+Create a `.env` file in the root directory and configure the required environment variables.
+
 ```env
 DATABASE_URL=your_postgresql_database_url
+SESSION_SECRET=your_secure_session_secret
 ```
 
-**4. Push Database Schema**
+Configure any additional environment variables required by the application, such as email service credentials.
+
+**Important:** Never upload `.env` or actual credentials to GitHub.
+
+### 4. Database setup
+
+Configure a PostgreSQL database and ensure the schema is initialized before running the application.
+
 ```bash
 npm run db:push
 ```
 
-**5. Run the project (Development Mode)**
+Only run this against a database intended for development or after reviewing the schema changes. Do not run it against the production database without a backup and verification.
+
+### 5. Start the development server
+
 ```bash
 npm run dev
 ```
-The application will start, and the development server URL will be displayed in your terminal (usually `http://localhost:5000`).
+
+Open the local development URL displayed in your terminal.
 
 ## 💡 Usage
 
-*   **For Admins**: Log in to access the dashboard. Here you can configure the allowed geographical coordinates, manage student data, and monitor overall attendance records.
-*   **For Students**: Log in using your registered credentials. When a class period is active, navigate to the attendance section, allow location and camera access, and verify your identity to mark yourself present.
+### Admin
 
-## 📸 Screenshots
+- Log in using administrator credentials.
+- Manage student information.
+- Configure attendance periods and location settings.
+- Monitor student attendance records.
+- Approve or reject attendance requests.
 
-![Login Screen](image-link-here)
-*(Placeholder: Add screenshot of the login interface)*
+### Student
 
-![Student Dashboard](image-link-here)
-*(Placeholder: Add screenshot showing the face recognition and location map)*
-
-![Admin Panel](image-link-here)
-*(Placeholder: Add screenshot of the admin managing attendance)*
+- Log in using registered student credentials.
+- Access the attendance section during an active attendance period.
+- Allow camera and location permissions.
+- Complete facial and location verification.
+- View attendance status and records.
 
 ## 🔮 Future Enhancements
-*   Mobile Application (React Native) for easier student access.
-*   Integration with campus Wi-Fi for an additional layer of location verification.
-*   Detailed analytics and exportable reports (PDF/Excel) for administrators.
-*   Machine Learning model improvements for faster face detection in low light.
+
+- Develop a dedicated mobile application.
+- Integrate campus Wi-Fi verification.
+- Add advanced attendance analytics and reporting.
+- Support downloadable PDF and Excel attendance reports.
+- Improve facial recognition performance in different lighting conditions.
 
 ## 👨‍💻 Developer
 
-**Name:** Kalaiyarasan  
-**Role:** Computer Science Engineering Student  
-**GitHub:** [@kalaiyarasan2007](https://github.com/kalaiyarasan2007)
+**Kalaiyarasan K**
+Computer Science and Engineering Student
+
+- **GitHub:** [@kalaiyarasan2007](https://github.com/kalaiyarasan2007)
+- **Live Project:** [Smart Attendance System](https://second-year-miniproject.onrender.com)
 
 ---
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Language-TypeScript-blue" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Framework-React-61DAFB?logo=react&logoColor=white" alt="React">
-  <img src="https://img.shields.io/badge/Database-PostgreSQL-336791?logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
-</p>
+\<p align="center">
+&#x20; \<b>Built with passion for smarter and more secure attendance management.\</b>
+\</p>
